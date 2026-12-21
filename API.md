@@ -3,8 +3,20 @@
 建议导入名为 `async_waitgroup`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-wait_zero(input, options) -> Result
-waitgroup_diagnostic(error) -> Diagnostic
+open_group() -> Group
+add(g: Group&) -> i64
+add_many(g: Group&, n: i64) -> i64
+seal(g: Group&) -> bool
+finish(g: Group&, id: i64) -> i64
+cancel(g: Group&) -> bool
+wait_zero(id: u64) -> bool
+pending_count(g: Group&) -> i64
+total_count(g: Group&) -> i64
+is_done(g: Group&) -> bool
+is_task_done(g: Group&, id: i64) -> bool
+result(g: Group&) -> i64
+release(g: Group&) -> bool
+waitgroup_diagnostic(rc: i64) -> const u8[:]
 ```
 
 | 契约 | 含义 |

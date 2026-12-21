@@ -11,5 +11,12 @@ async fn main() {
     let first, second = await tasks::join2(async_waitgroup::wait_zero(g.id), async_waitgroup::wait_zero(g.id)); assert(first && second && async_waitgroup::result(g) == 0 && async_waitgroup::release(g));
     var other = async_waitgroup::open_group(); let j = async_waitgroup::add(other); assert(async_waitgroup::cancel(other) && await async_waitgroup::wait_zero(other.id));
     assert(async_waitgroup::waitgroup_diagnostic(async_waitgroup::result(other)) == "cancelled" && async_waitgroup::finish(other, j) == 1 && async_waitgroup::release(other));
+    var batch = async_waitgroup::open_group();
+    assert(async_waitgroup::add_many(batch, 0) == -1);
+    let first = async_waitgroup::add_many(batch, 3);
+    assert(first == 0 && async_waitgroup::total_count(batch) == 3 && async_waitgroup::pending_count(batch) == 3 && !async_waitgroup::is_done(batch));
+    assert(async_waitgroup::seal(batch) && async_waitgroup::finish(batch, 0) == 0 && async_waitgroup::is_task_done(batch, 0) && !async_waitgroup::is_task_done(batch, 1));
+    assert(async_waitgroup::finish(batch, 1) == 0 && async_waitgroup::finish(batch, 2) == 0 && async_waitgroup::is_done(batch) && async_waitgroup::pending_count(batch) == 0);
+    assert(async_waitgroup::release(batch));
     print("E2E OK");
 }

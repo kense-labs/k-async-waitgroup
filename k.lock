@@ -1,3 +1,3 @@
 KLOCK	1
-project	async_waitgroup	.	0.2.2	a9eaeccb3d2934b9749647bf58ed0dee56957a5399e1bd3a827c6caedcb5c0c4
-checksum	14420f082f8d46e71134a56a39ac059ee2e85b7646614c563c6ff9bf6f1b85a5
+project	async_waitgroup	.	0.3.0	b37d6d83db798144ca3a8e042eb3167607442137e873bcb7fc1bc669dd96bf1e
+checksum	855118e176ef6ad1e8faf5329220cef40f1778fff7cf6ab6ddd3b139c29af3db

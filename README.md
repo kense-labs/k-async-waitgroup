@@ -31,7 +31,7 @@ Import the root module in your K source file:
 import async_waitgroup;
 ```
 
-See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering normal flows, error diagnostics, and isolated replay.
+See [`tests/e2e.k`](tests/e2e.k) for complete runnable end-to-end examples covering `open_group`, `add`, `add_many`, `seal`, `finish`, `cancel`, `wait_zero`, `pending_count`, `total_count`, `is_done`, `is_task_done`, `result`, and `release`.
 
 ## Verification & Quality Gates
 

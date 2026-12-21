@@ -2,6 +2,14 @@
 
 All notable changes to `k-async-waitgroup` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `add_many`, `pending_count`, `total_count`, `is_done`, and `is_task_done` to `async_waitgroup`.
+
+### Changed
+- Optimized task completion tracking with an inline 64-bit bitmask before spilling to dynamic storage.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

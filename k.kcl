@@ -1,6 +1,6 @@
 package {
     name = "async_waitgroup"
-    version = "0.2.2"
+    version = "0.3.0"
     license = "MIT"
     edition = "2026"
     description = "K0151 K 批量等待 (基础库 / 并发调度)"

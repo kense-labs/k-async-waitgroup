@@ -31,7 +31,7 @@ k audit
 import async_waitgroup;
 ```
 
-完整的可运行端到端调用示例（含正常流程、错误诊断与隔离重放）请参见 [`tests/e2e.k`](tests/e2e.k)。
+完整的可运行端到端调用示例（含 `open_group`、`add`、`add_many`、`seal`、`finish`、`cancel`、`wait_zero`、`pending_count`、`total_count`、`is_done`、`is_task_done`、`result` 与 `release`）请参见 [`tests/e2e.k`](tests/e2e.k)。
 
 ## 测试覆盖率与形式化验证
 

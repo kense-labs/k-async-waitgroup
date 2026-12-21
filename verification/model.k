@@ -17,4 +17,10 @@ fn main() {
         }
         async_waitgroup::cancel(g); let released = async_waitgroup::release(g); law(mask, want, actual, ok && released && !async_waitgroup::release(g));
     }
+    var bg = async_waitgroup::open_group();
+    let f0 = async_waitgroup::add_many(bg, 3);
+    let b_ok = f0 == 0 && async_waitgroup::total_count(bg) == 3 && async_waitgroup::pending_count(bg) == 3 && !async_waitgroup::is_done(bg)
+        && async_waitgroup::seal(bg) && async_waitgroup::finish(bg, 0) == 0 && async_waitgroup::is_task_done(bg, 0) && !async_waitgroup::is_task_done(bg, 1)
+        && async_waitgroup::finish(bg, 1) == 0 && async_waitgroup::finish(bg, 2) == 0 && async_waitgroup::is_done(bg) && async_waitgroup::release(bg);
+    law(256, true, b_ok, b_ok);
 }
