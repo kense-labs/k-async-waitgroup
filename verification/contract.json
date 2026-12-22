@@ -1,1 +1,15 @@
-{"scope":"单协调者批量登记、封闭、按编号完成或取消，使用通道关闭唤醒多个异步等待者。wait_zero 返回唤醒信号，调用者通过 result 区分归零和取消。任务结束后释放，单组不复用，不负责停止外部任务或并发写入。","domain":"两个已登记任务，四步中逐次选择完成任务一或二、取消或无效编号，枚举所有 256 条轨迹，用位集核对每步唯一性、计数、唤醒和最终释放。端到端另测三项任务、两个等待者超时、完成后拒绝取消与独立取消。","mutant":["id >= g.done.len","id + 1 >= g.done.len"]}
+{
+  "scope": "单协调者批量登记、封闭、按编号完成或取消，使用通道关闭唤醒多个异步等待者。wait_zero 返回唤醒信号，调用者通过 result 区分归零和取消。任务结束后释放，单组不复用，不负责停止外部任务或并发写入。",
+  "domain": "两个已登记任务，四步中逐次选择完成任务一或二、取消或无效编号，枚举所有 256 条轨迹，用位集核对每步唯一性、计数、唤醒和最终释放。端到端另测三项任务、两个等待者超时、完成后拒绝取消与独立取消。",
+  "mutant": [
+    "    if g.id == 0 || g.cancelled || id < 0 || id >= g.count { return 1; }",
+    "    if g.id == 0 || g.cancelled || id < 0 || id + 1 >= g.count { return 1; }"
+  ],
+  "verifiedBounds": {
+    "full": 257,
+    "prefix": 256,
+    "previousFull": 256,
+    "previousSource": "b666bb3c78e58dfc70ccbf14f9dfacbc5a36129f",
+    "preservedRowsSha256": "dcc2ee9b29324b91096825252de18edf51affbd28938952553db1ec5701d6e4d"
+  }
+}
